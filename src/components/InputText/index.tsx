@@ -1,0 +1,24 @@
+import { useId } from "react";
+
+type Props = {
+  labelText?: string;
+} & React.ComponentProps<"input">;
+
+export function InputText({ labelText = "", ...props }: Props) {
+  const id = useId();
+
+  return (
+    <div className="flex flex-col gap-2">
+      {labelText && (
+        <label className="text-sm" htmlFor="">
+          {labelText}
+        </label>
+      )}
+      <input
+        {...props}
+        className="bg-white outline-0 ring-2 ring-slate-400 rounded p-2 text-base/tight transition focus:ring-blue-600 placeholder-slate-300 disabled:bg-slate-200 disabled:placeholder-slate-400 disabled:text-slate-400 read-only:bg-slate-200"
+        id={id}
+      />
+    </div>
+  );
+}
